@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리얼로펌 · 이앤미디어 작업 요청서 v1.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
+
+:root {
+  --forest: #0a1a0e;
+  --sage:   #2d6644;
+  --green:  #03C75A;
+  --mint:   #4dda80;
+  --ivory:  #faf7f0;
+  --cream:  #f3ede0;
+  --parch:  #e8dfc8;
+  --gold:   #c8923a;
+  --ink:    #0d160f;
+  --char:   #1e2a1e;
+  --mid:    #4a5e4a;
+  --soft:   #8a9e8a;
+  --border: #d4e0cc;
+  --red:    #c0392b;
+  --blue:   #1B4FBB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media print {
+  body { background:#fff; font-size:13px; }
+  .topbar { display:none; }
+  .page-break { page-break-before: always; }
+}
+
+/* ── TOP IDENTITY BAR ── */
+.topbar {
+  background: var(--forest);
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+
+.topbar-brand {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  color: rgba(255,255,255,.8);
+  letter-spacing: .04em;
+}
+
+.topbar-doc {
+  font-size: 11px;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .08em;
+}
+
+/* ── COVER BAND ── */
+.cover {
+  background: var(--forest);
+  padding: 52px 60px 48px;
+  border-bottom: 3px solid var(--green);
+}
+
+.cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.cover-badge {
+  background: var(--green);
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 3px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cover-date {
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.cover-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 30px;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 14px;
+  letter-spacing: -.01em;
+}
+
+.cover-title .hl { color: var(--mint); }
+
+.cover-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.9;
+  max-width: 640px;
+}
+
+.cover-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 36px;
+}
+
+.cover-info-item {
+  background: rgba(255,255,255,.04);
+  padding: 16px 20px;
+}
+
+.ci-label {
+  font-size: 10px;
+  color: rgba(255,255,255,.38);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.ci-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,.88);
+}
+
+/* ── NAV ── */
+.nav {
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  padding: 0 60px;
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-item {
+  display: block;
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.nav-item:hover { color: var(--sage); }
+.nav-item.active { color: var(--sage); border-bottom-color: var(--green); font-weight: 700; }
+
+/* ── CONTENT ── */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 52px 60px 96px;
+}
+
+/* ── SECTION ── */
+.sec {
+  margin-bottom: 60px;
+  scroll-margin-top: 72px;
+}
+
+.sec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sec-num {
+  background: var(--forest);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 5px;
+  letter-spacing: .06em;
+}
+
+.sec-tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mid);
+  letter-spacing: .06em;
+}
+
+.sec-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -.01em;
+}
+
+.sec-desc {
+  font-size: 14.5px;
+  color: var(--mid);
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.divider {
+  border: none;
+  border-top: 2px solid var(--parch);
+  margin-bottom: 52px;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  background: var(--forest);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.callout-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+}
+
+.callout-body {
+  font-size: 15px;
+  color: rgba(255,255,255,.85);
+  line-height: 2.0;
+}
+
+.callout-body strong { color: var(--mint); }
+
+/* ── OVERVIEW CARDS ── */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.ov-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color .2s;
+}
+
+.ov-card:hover { border-color: var(--sage); }
+
+.ov-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.ov-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.ov-desc {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.75;
+}
+
+/* ── FLOW DIAGRAM ── */
+.flow-wrap {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+.flow-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: -.01em;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.flow-node {
+  flex: 1;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--parch);
+  background: var(--cream);
+}
+
+.flow-node.dark { background: var(--forest); border-color: var(--sage); }
+.flow-node.green { background: rgba(3,199,90,.07); border-color: rgba(3,199,90,.3); }
+.flow-node.warn  { background: rgba(192,57,43,.05); border-color: rgba(192,57,43,.22); }
+
+.fn-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--mid);
+  margin-bottom: 6px;
+}
+
+.flow-node.dark .fn-tag  { color: rgba(255,255,255,.55); }
+.flow-node.green .fn-tag { color: var(--sage); }
+.flow-node.warn .fn-tag  { color: var(--red); }
+
+.fn-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.flow-node.dark .fn-name  { color: #fff; }
+.flow-node.green .fn-name { color: var(--sage); }
+
+.fn-desc {
+  font-size: 13.5px;
+  color: var(--mid);
+  line-height: 1.65;
+}
+
+.flow-node.dark .fn-desc { color: rgba(255,255,255,.6); }
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--parch);
+  font-size: 18px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.flow-arrow.down {
+  justify-content: center;
+  font-size: 16px;
+  padding: 2px 0;
+}
+
+/* ── WORK TABLE ── */
+.wtbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.wtbl thead tr { background: var(--forest); }
+
+.wtbl th {
+  color: rgba(255,255,255,.75);
+  font-size: 13px;
+  letter-spacing: .04em;
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.wtbl td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--char);
+  line-height: 1.75;
+  vertical-align: top;
+}
+
+.wtbl tr:last-child td { border-bottom: none; }
+.wtbl tbody tr:hover td { background: var(--ivory); }
+
+.wtbl .strong { font-weight: 700; color: var(--ink); font-size: 15px; }
+.wtbl .muted  { font-size: 13px; color: var(--soft); margin-top: 4px; }
+
+.tag-must { display:inline-block; background:rgba(192,57,43,.1); color:var(--red); font-size:10px; font-weight:700; padding:2px 8px; border-radius:3px; }
+.tag-p2   { display:inline-block; background:rgba(200,146,58,.15); color:var(--gold); font-size:10px; font-weight:700; padding:2px 8px; border-radius:3px; }
+.tag-p3   { display:inline-block; background:rgba(45,102,68,.1); color:var(--sage); font-size:10px; font-weight:700; padding:2px 8px; border-radius:3px; }
+
+/* ── SCHEDULE ── */
+.sched {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.sw {
+  background: var(--cream);
+  border-right: 1px solid var(--border);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.sw:last-of-type { border-bottom: none; }
+
+.sw-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mid);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.sw-date {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.st {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.st:last-child { border-bottom: none; }
+
+.st-phase {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .02em;
+  margin-bottom: 10px;
+}
+
+.st-list {
+  list-style: none;
+  font-size: 14px;
+  color: var(--char);
+}
+
+.st-list li {
+  padding: 4px 0 4px 18px;
+  position: relative;
+  line-height: 1.7;
+}
+
+.st-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-size: 12px;
+  top: 6px;
+}
+
+/* ── DESIGN SYSTEM PREVIEW ── */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ds-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.ds-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .02em;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.color-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.color-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.color-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.color-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--char);
+  text-align: center;
+}
+
+.color-hex {
+  font-size: 11px;
+  color: var(--soft);
+  letter-spacing: .04em;
+}
+
+.type-row {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--parch);
+}
+
+.type-row:last-child { border-bottom: none; }
+
+.type-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mid);
+  margin-bottom: 3px;
+}
+
+.type-sample-h1 { font-family:'Noto Serif KR',serif; font-size:22px; font-weight:700; color:var(--ink); }
+.type-sample-h2 { font-family:'Noto Serif KR',serif; font-size:17px; font-weight:700; color:var(--ink); }
+.type-sample-h3 { font-size:15px; font-weight:700; color:var(--ink); }
+.type-sample-body { font-size:14px; color:var(--char); }
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-sample {
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary { background: var(--green); color: #000; }
+.btn-outline  { background: transparent; color: var(--sage); border: 1.5px solid var(--sage); }
+.btn-dark     { background: var(--forest); color: #fff; }
+
+.rule-list {
+  list-style: none;
+  font-size: 14px;
+  color: var(--char);
+}
+
+.rule-list li {
+  padding: 6px 0 6px 16px;
+  position: relative;
+  border-bottom: 1px solid var(--parch);
+  line-height: 1.7;
+}
+
+.rule-list li:last-child { border-bottom: none; }
+
+.rule-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+/* ── ATTACHMENT LIST ── */
+.attach-list {
+  list-style: none;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.attach-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+
+.attach-item:last-child { border-bottom: none; }
+.attach-item:hover { background: var(--ivory); }
+
+.attach-num {
+  width: 26px; height: 26px;
+  background: var(--forest);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.attach-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+}
+
+.attach-desc {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.attach-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.at-required { background: rgba(3,199,90,.12); color: var(--sage); }
+.at-ref      { background: rgba(200,146,58,.15); color: var(--gold); }
+.at-internal { background: rgba(45,102,68,.08); color: var(--soft); }
+
+/* ── KEY BOX ── */
+.keybox {
+  background: rgba(3,199,90,.07);
+  border: 1.5px solid rgba(3,199,90,.28);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+
+.keybox-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .01em;
+  margin-bottom: 10px;
+}
+
+.keybox-body {
+  font-size: 14.5px;
+  color: var(--char);
+  line-height: 2.0;
+}
+
+.keybox-body strong { color: var(--sage); }
+
+/* ── FOOTER ── */
+.doc-footer {
+  background: var(--forest);
+  padding: 22px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.df-l { font-size: 12px; color: rgba(255,255,255,.5); }
+.df-r { font-size: 11px; color: rgba(255,255,255,.3); }
+
+@media (max-width: 768px) {
+  .topbar, .cover, .wrap, .doc-footer { padding-left: 20px; padding-right: 20px; }
+  .nav { padding: 0 20px; overflow-x: auto; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .flow-row { flex-direction: column; }
+  .cover-info { grid-template-columns: repeat(2,1fr); }
+  .ds-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">법무법인 리얼로펌 REAL LAWFIRM</div>
+  <div class="topbar-doc">디지털 리뉴얼 작업 요청서 v1.0</div>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-meta">
+    <span class="cover-badge">Work Request</span>
+    <span class="cover-date">2026. 04. 25</span>
+  </div>
+  <h1 class="cover-title">
+    리얼로펌 디지털 통합 구조<br>
+    <span class="hl">게시판 리뉴얼 · 사이트 연결</span> 작업 요청서
+  </h1>
+  <p class="cover-sub">
+    성공사례·회생파산정보 게시판 리뉴얼 및 랜딩페이지·홈페이지·지역 랜딩의<br>
+    통합 연결 구조 구축을 요청드립니다.
+  </p>
+
+  <div class="cover-info">
+    <div class="cover-info-item">
+      <div class="ci-label">발신</div>
+      <div class="ci-value">법무법인 리얼로펌</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="ci-label">수신</div>
+      <div class="ci-value">이앤미디어</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="ci-label">목표 완료</div>
+      <div class="ci-value">2026. 05. 23</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="ci-label">작업 페이지</div>
+      <div class="ci-value">4개 + 연결 구조</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#overview" class="nav-item active">① 작업 개요</a>
+  <a href="#structure" class="nav-item">② 목표 구조</a>
+  <a href="#worklist" class="nav-item">③ 작업 목록</a>
+  <a href="#schedule" class="nav-item">④ 추진 일정</a>
+  <a href="#design" class="nav-item">⑤ 디자인 기준</a>
+  <a href="#attachments" class="nav-item">⑥ 첨부 자료</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ① 작업 개요 -->
+  <div class="sec" id="overview">
+    <div class="sec-eyebrow">
+      <span class="sec-num">01</span>
+      <span class="sec-tag">작업 개요 · Overview</span>
+    </div>
+    <h2 class="sec-title">이번 작업의 배경과 목적</h2>
+    <p class="sec-desc">
+      리얼로펌은 현재 메인 랜딩페이지, 기존 홈페이지(성공사례·가이드 게시판), 대구 전용 랜딩페이지 시안을 보유하고 있습니다.<br>
+      각 자산은 독립적으로 존재하며, 사용자가 자연스럽게 탐색하고 상담으로 이어지는 통합 구조가 아직 갖춰지지 않은 상태입니다.<br>
+      이번 요청은 <strong>게시판 2개 리뉴얼</strong>과 <strong>전체 페이지 연결 구조 구축</strong>을 핵심으로 합니다.
+    </p>
+
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="ov-icon">📋</div>
+        <div class="ov-title">성공사례 게시판 리뉴얼</div>
+        <div class="ov-desc">리스트 + 상세 페이지.<br>필터·카드 UI·Before/After 시각화·변호사 코멘트 구조 포함</div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">📚</div>
+        <div class="ov-title">회생파산정보 허브 전환</div>
+        <div class="ov-desc">기존 게시판을 가이드 허브로.<br>검색·카테고리·FAQ·Sticky 목차·CTA 자동 삽입</div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">🔗</div>
+        <div class="ov-title">전체 페이지 연결 구조</div>
+        <div class="ov-desc">랜딩페이지 ↔ 홈페이지 ↔ 대구 랜딩.<br>플로팅 CTA 통일·전화번호 통일·상담 동선 완성</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">핵심 방향</div>
+      <div class="callout-body">
+        타사처럼 숫자·탕감률만 전면에 내세우는 과장형 마케팅보다,
+        <strong>실제 사례를 신뢰감 있게 구조화하고 사용자가 자신의 상황과 연결해 탐색할 수 있는 구조</strong>를 원합니다.<br>
+        디자인 톤은 리얼로펌의 기존 그린 계열을 유지하되, 정보 탐색성과 상담 전환율을 높이는 방향으로 설계해 주십시오.
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ② 목표 구조 -->
+  <div class="sec" id="structure">
+    <div class="sec-eyebrow">
+      <span class="sec-num">02</span>
+      <span class="sec-tag">목표 구조 · Target Architecture</span>
+    </div>
+    <h2 class="sec-title">완성 후 사용자 동선</h2>
+    <p class="sec-desc">
+      어느 페이지에서 진입하든, 사용자는 자연스럽게 상담 신청까지 이동할 수 있어야 합니다.<br>
+      3클릭 이내 상담 CTA 도달을 기준으로 구조를 설계해 주십시오.
+    </p>
+
+    <div class="flow-wrap">
+      <div class="flow-label">사용자 동선 흐름도</div>
+
+      <div class="flow-row">
+        <div class="flow-node dark" style="text-align:center;">
+          <div class="fn-tag">유입 경로 (다양)</div>
+          <div class="fn-name" style="color:#fff; text-align:center;">검색 · 광고 · SNS · 지인 추천</div>
+        </div>
+      </div>
+
+      <div class="flow-row" style="justify-content:center; margin:4px 0;">
+        <div class="flow-arrow down">↓</div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-node green">
+          <div class="fn-tag">전환 특화</div>
+          <div class="fn-name">랜딩페이지 군</div>
+          <div class="fn-desc">메인 · 대구 · (송무 예정)<br><strong style="color:var(--sage)">→ 성공사례 더보기 링크 연결 필요</strong></div>
+        </div>
+        <div class="flow-arrow">⇄</div>
+        <div class="flow-node green">
+          <div class="fn-tag">신뢰·탐색 특화</div>
+          <div class="fn-name">홈페이지 (정보 허브)</div>
+          <div class="fn-desc">성공사례 · 회생파산정보<br><strong style="color:var(--sage)">→ 모든 페이지 CTA 자동 삽입 필요</strong></div>
+        </div>
+      </div>
+
+      <div class="flow-row" style="justify-content:center; margin:4px 0;">
+        <div class="flow-arrow down">↓</div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-node dark" style="text-align:center;">
+          <div class="fn-tag">최종 전환 목표</div>
+          <div class="fn-name" style="color:var(--mint); font-size:16px; text-align:center;">☎ 1668-2528 &nbsp;·&nbsp; 무료 상담 신청</div>
+          <div class="fn-desc" style="color:rgba(255,255,255,.5); text-align:center;">전화 · 카카오 · 폼 — 3가지 채널 모두 어느 페이지에서든 접근 가능</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keybox">
+      <div class="keybox-label">전체 통일 요청 사항</div>
+      <div class="keybox-body">
+        ① <strong>전화번호:</strong> 전체 페이지 1668-2528 통일 (현재 혼용 중인 다른 번호 형식 모두 교체)<br>
+        ② <strong>CTA 문구:</strong> "무료 상담 신청 →" — 버튼 색상·크기·위치 모든 페이지 동일하게 적용<br>
+        ③ <strong>플로팅 버튼:</strong> 모든 페이지 우하단 고정. 전화 · 카카오 · 상담신청 3개 버튼. 한글 가독성 개선<br>
+        ④ <strong>글 하단 CTA:</strong> 모든 게시글(성공사례·가이드) 하단에 상담 배너 자동 삽입되도록 설정<br>
+        ⑤ <strong>랜딩 ↔ 홈페이지 링크:</strong> 메인 랜딩 "성공사례 더보기" → 홈페이지 성공사례 리스트로 연결
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ③ 작업 목록 -->
+  <div class="sec" id="worklist">
+    <div class="sec-eyebrow">
+      <span class="sec-num">03</span>
+      <span class="sec-tag">작업 목록 · Scope of Work</span>
+    </div>
+    <h2 class="sec-title">요청 작업 상세</h2>
+    <p class="sec-desc">
+      우선순위 순서로 정리했습니다. <span class="tag-must">필수</span> 항목은 이번 작업에 반드시 포함되어야 하며,
+      <span class="tag-p2">2순위</span>·<span class="tag-p3">3순위</span>는 일정 협의 후 순차 진행 바랍니다.
+    </p>
+
+    <table class="wtbl">
+      <thead>
+        <tr>
+          <th style="width:100px;">우선순위</th>
+          <th style="width:200px;">작업 항목</th>
+          <th>요청 내용</th>
+          <th style="width:110px;">비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag-must">필수</span></td>
+          <td class="strong">성공사례 리스트 페이지</td>
+          <td>
+            카테고리 탭 (전체·개인회생·개인파산·법인회생·법인파산)<br>
+            카드형 UI — 제목·사건유형 배지·탕감률 원형 배지·Before→After 수치·의뢰인 기본정보<br>
+            필터: 채무유형·직업 (연령·지역은 선택 제안)<br>
+            정렬: 최신순·조회순·높은 탕감률<br>
+            하단: 최신 성공사례·높은 탕감률 탭 전환 테이블 + 통계 영역
+            <div class="muted">기존 데이터 구조 유지하여 연결</div>
+          </td>
+          <td>시안 별첨 참고</td>
+        </tr>
+        <tr>
+          <td><span class="tag-must">필수</span></td>
+          <td class="strong">성공사례 상세 페이지</td>
+          <td>
+            상단 요약 카드: 총 채무액·탕감률·면책 채무액·월 변제금·접수일·인가일<br>
+            Before/After 채무 변화 그래프 (시각화)<br>
+            섹션 구성: 의뢰인 기본정보 → 사건 개요 → 핵심 포인트 → 리얼로펌 전략 → 진행 타임라인 → 담당 변호사 코멘트 → 의뢰인 후기 → 유사 사례 추천<br>
+            변호사 코멘트 입력: HTML 직접 입력 모드 지원<br>
+            글 하단 상담 CTA 자동 삽입
+            <div class="muted">이번 리뉴얼의 핵심 페이지</div>
+          </td>
+          <td>시안 별첨 참고</td>
+        </tr>
+        <tr>
+          <td><span class="tag-must">필수</span></td>
+          <td class="strong">회생파산정보 메인<br>(가이드 허브 전환)</td>
+          <td>
+            페이지 타이틀 + 통합 검색창 + 인기 검색어 태그<br>
+            에디터 추천 가이드 섹션: 개인회생·개인파산·법인회생·법인파산 가이드 카드<br>
+            분야별 카테고리 카드 + 상황별 빠른 탐색 아이콘<br>
+            자주 묻는 질문 (FAQ) + 회생파산 절차 플로우 + 최신 정보 카드 리스트<br>
+            하단 상담 CTA 배너
+            <div class="muted">기존 게시글은 구조 유지, 진입 구조만 교체</div>
+          </td>
+          <td>시안 별첨 참고</td>
+        </tr>
+        <tr>
+          <td><span class="tag-must">필수</span></td>
+          <td class="strong">회생파산정보 상세글<br>템플릿 개선</td>
+          <td>
+            Sticky 목차 (TOC) — 스크롤 추적<br>
+            넘버링 섹션 구조 (01·02·03...)<br>
+            콜아웃 박스: Tip · 주의 · 참고 유형 구분<br>
+            비교 박스: 예) 법인파산 vs 법인회생<br>
+            사이드바 상담 CTA (데스크탑) / 하단 CTA (모바일)<br>
+            글 하단 상담 배너 자동 삽입 + 이전글·다음글 네비게이션
+            <div class="muted">기존 글 소급 적용 범위는 별도 협의</div>
+          </td>
+          <td>시안 별첨 참고</td>
+        </tr>
+        <tr>
+          <td><span class="tag-must">필수</span></td>
+          <td class="strong">랜딩페이지 ↔ 홈페이지<br>연결 링크</td>
+          <td>
+            메인 랜딩 내 "성공사례 더보기" → 홈페이지 성공사례 리스트 연결<br>
+            홈페이지 전 페이지 "무료 상담 신청" → 메인 랜딩 상담폼 또는 직접 연결<br>
+            전화번호 전체 통일: <strong>1668-2528</strong>
+          </td>
+          <td>현재 미연결 상태</td>
+        </tr>
+        <tr>
+          <td><span class="tag-p2">2순위</span></td>
+          <td class="strong">대구 랜딩페이지 LIVE 연결</td>
+          <td>
+            제공된 3개 시안 중 최종안 확정 후 대구 전용 URL 발행<br>
+            메인 랜딩 하단에 지역별 랜딩 연결 링크 추가
+            <div class="muted">시안 3개 별첨 — 리얼로펌에서 최종 1개 선택 후 통보</div>
+          </td>
+          <td>시안 이미 전달됨</td>
+        </tr>
+        <tr>
+          <td><span class="tag-p2">2순위</span></td>
+          <td class="strong">플로팅 CTA 전체 개선</td>
+          <td>
+            모든 페이지 우하단 고정 3버튼: ☎ 전화 · 💬 카카오 · 상담신청<br>
+            한글 가독성 개선 · 1668-2528 통일
+          </td>
+          <td>현재 페이지마다 상이</td>
+        </tr>
+        <tr>
+          <td><span class="tag-p2">2순위</span></td>
+          <td class="strong">디자인 시스템 가이드<br>문서 제공</td>
+          <td>
+            컬러값·H1~H3 규칙·버튼 스타일·카드 모서리 기준을 1페이지 내외 문서로 정리<br>
+            이후 콘텐츠팀 AI 작성 및 업데이트 시 기준 문서로 활용 예정
+          </td>
+          <td>리얼로펌 내부 보관</td>
+        </tr>
+        <tr>
+          <td><span class="tag-p3">추후 협의</span></td>
+          <td class="strong">숫자 애니메이션 효과</td>
+          <td>탕감률·채무액 수치 카운트업 애니메이션. 상담 가능 시간 초록불 표시</td>
+          <td>선택 적용</td>
+        </tr>
+        <tr>
+          <td><span class="tag-p3">추후 협의</span></td>
+          <td class="strong">송무 랜딩페이지 신규 제작</td>
+          <td>구조 기획 완료 후 별도 협의 예정</td>
+          <td>다음 단계</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ④ 추진 일정 -->
+  <div class="sec" id="schedule">
+    <div class="sec-eyebrow">
+      <span class="sec-num">04</span>
+      <span class="sec-tag">추진 일정 · Timeline</span>
+    </div>
+    <h2 class="sec-title">4주 추진 일정 (안)</h2>
+    <p class="sec-desc">
+      아래 일정은 리얼로펌의 희망 일정이며, 이앤미디어의 가능 일정을 확인 후 확정하겠습니다.<br>
+      시안 피드백은 제출 후 <strong>2영업일 이내</strong> 회신을 원칙으로 합니다.
+    </p>
+
+    <div class="sched">
+      <div class="sw">
+        <div class="sw-label">1주차</div>
+        <div class="sw-date">04/28<br>~ 05/02</div>
+      </div>
+      <div class="st">
+        <div class="st-phase">착수 · 시안 제출</div>
+        <ul class="st-list">
+          <li>작업 범위 확정 및 착수 미팅</li>
+          <li>성공사례 상세 페이지 디자인 시안 2개안 제출</li>
+          <li>회생파산정보 메인 (가이드 허브) 구조 초안 제출</li>
+          <li>디자인 시스템 컬러·폰트 기준 확정</li>
+        </ul>
+      </div>
+
+      <div class="sw">
+        <div class="sw-label">2주차</div>
+        <div class="sw-date">05/05<br>~ 05/09</div>
+      </div>
+      <div class="st">
+        <div class="st-phase">핵심 페이지 개발</div>
+        <ul class="st-list">
+          <li>성공사례 리스트 + 상세 페이지 개발 완료 → 스테이징 URL 공유</li>
+          <li>회생파산정보 메인 개발 완료</li>
+          <li>랜딩페이지 ↔ 홈페이지 링크 연결 작업</li>
+          <li>리얼로펌 내부 검수 · 1차 수정 요청</li>
+        </ul>
+      </div>
+
+      <div class="sw">
+        <div class="sw-label">3주차</div>
+        <div class="sw-date">05/12<br>~ 05/16</div>
+      </div>
+      <div class="st">
+        <div class="st-phase">마무리 + 추가 작업</div>
+        <ul class="st-list">
+          <li>회생파산정보 상세글 템플릿 적용 완료</li>
+          <li>플로팅 CTA 전체 통일 + 전화번호 일괄 교체</li>
+          <li>대구 랜딩페이지 최종안 확정 및 LIVE 연결</li>
+          <li>글 하단 CTA 자동 삽입 설정 완료</li>
+        </ul>
+      </div>
+
+      <div class="sw">
+        <div class="sw-label">4주차</div>
+        <div class="sw-date">05/19<br>~ 05/23</div>
+      </div>
+      <div class="st">
+        <div class="st-phase">최종 검수 · 인수</div>
+        <ul class="st-list">
+          <li>전체 페이지 QA (PC + 모바일)</li>
+          <li>디자인 시스템 가이드 문서 수령</li>
+          <li>운영팀 사용 방법 안내 (30분 내외)</li>
+          <li>실서버 LIVE 확인 · 완료 보고</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="keybox">
+      <div class="keybox-label">작업 진행 원칙</div>
+      <div class="keybox-body">
+        · 중간 산출물은 <strong>스테이징 URL</strong>로 확인 후 실서버 적용 (실서버 직접 작업 금지)<br>
+        · 디자인 수정은 1차 2회, 2차 1회까지 포함. 이후 추가 수정은 별도 협의<br>
+        · 기존 콘텐츠(게시글·사례 데이터)는 구조 유지하며 연결 — 데이터 이전·삭제 불가
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ⑤ 디자인 기준 -->
+  <div class="sec" id="design">
+    <div class="sec-eyebrow">
+      <span class="sec-num">05</span>
+      <span class="sec-tag">디자인 기준 · Design System</span>
+    </div>
+    <h2 class="sec-title">적용 디자인 기준값</h2>
+    <p class="sec-desc">
+      아래 기준은 현재 리얼로펌 랜딩페이지 기준이며, 이번 작업 전체에 동일하게 적용해 주십시오.<br>
+      작업 완료 시 이앤미디어에서 디자인 시스템 가이드 문서(1페이지)를 함께 제공해 주시면 감사하겠습니다.
+    </p>
+
+    <div class="ds-grid">
+      <div class="ds-card">
+        <div class="ds-card-title">컬러 시스템</div>
+        <div class="color-row">
+          <div class="color-chip">
+            <div class="color-swatch" style="background:#0a1a0e;"></div>
+            <div class="color-name">딥포레스트</div>
+            <div class="color-hex">#0a1a0e</div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background:#03C75A;"></div>
+            <div class="color-name">그린 (주)</div>
+            <div class="color-hex">#03C75A</div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background:#2d6644;"></div>
+            <div class="color-name">세이지</div>
+            <div class="color-hex">#2d6644</div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background:#faf7f0; border:1px solid #d4e0cc;"></div>
+            <div class="color-name">아이보리</div>
+            <div class="color-hex">#faf7f0</div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background:#c8923a;"></div>
+            <div class="color-name">골드 (강조)</div>
+            <div class="color-hex">#c8923a</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-card-title">서체 규칙</div>
+        <div class="type-row">
+          <div class="type-label">H1 — 페이지 타이틀</div>
+          <div class="type-sample-h1">사업 실패로 막막했던 일상</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">H2 — 섹션 제목</div>
+          <div class="type-sample-h2">리얼로펌의 해결 전략</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">H3 — 서브 제목</div>
+          <div class="type-sample-h3">의뢰인 상황 요약</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Body — 본문</div>
+          <div class="type-sample-body">Noto Sans KR 400 · 15px · line-height 1.8</div>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-card-title">버튼 스타일</div>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn-sample btn-primary">무료 상담 신청 →</button>
+          <button class="btn-sample btn-outline">전화 상담하기</button>
+          <button class="btn-sample btn-dark">자세히 보기</button>
+        </div>
+        <ul class="rule-list">
+          <li>Primary CTA — 항상 그린(#03C75A) · 볼드</li>
+          <li>Secondary — 세이지 아웃라인 또는 딥포레스트</li>
+          <li>border-radius: 8px (카드), 6px (버튼)</li>
+        </ul>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-card-title">공통 규칙</div>
+        <ul class="rule-list">
+          <li>전화번호: <strong>1668-2528</strong> 전체 통일</li>
+          <li>플로팅 버튼: 우하단 고정 · 3개 버튼</li>
+          <li>모든 게시글 하단 상담 CTA 자동 삽입</li>
+          <li>다크 배경 본문 텍스트: rgba(255,255,255,.82) 이상</li>
+          <li>최소 폰트 크기: 12px (레이블), 14px (본문)</li>
+          <li>일러스트: 핵심 구간 위주 — 운영 부담 고려</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ⑥ 첨부 자료 -->
+  <div class="sec" id="attachments">
+    <div class="sec-eyebrow">
+      <span class="sec-num">06</span>
+      <span class="sec-tag">첨부 자료 · Attachments</span>
+    </div>
+    <h2 class="sec-title">함께 전달하는 참고 자료</h2>
+    <p class="sec-desc">
+      아래 자료를 함께 전달드립니다. 레퍼런스는 <strong>그대로 복제하지 마시고</strong>,<br>
+      리얼로펌 톤과 위의 디자인 기준에 맞게 재해석하여 적용해 주십시오.
+    </p>
+
+    <ul class="attach-list">
+      <li class="attach-item">
+        <div class="attach-num">1</div>
+        <div class="attach-name">게시판 리뉴얼 기획서</div>
+        <div class="attach-desc">4개 페이지 구조·섹션·필수 요소 상세 기술</div>
+        <span class="attach-tag at-required">필수 참고</span>
+      </li>
+      <li class="attach-item">
+        <div class="attach-num">2</div>
+        <div class="attach-name">UI/UX 시안 (PDF · 16페이지)</div>
+        <div class="attach-desc">화면 구조, 섹션 배치, 카드 UI, 컬러 방향 참고용</div>
+        <span class="attach-tag at-required">필수 참고</span>
+      </li>
+      <li class="attach-item">
+        <div class="attach-num">3</div>
+        <div class="attach-name">대구 랜딩페이지 시안 3개</div>
+        <div class="attach-desc">Concept A·B·C — 리얼로펌에서 최종 1개 선택 후 개발</div>
+        <span class="attach-tag at-required">필수 참고</span>
+      </li>
+      <li class="attach-item">
+        <div class="attach-num">4</div>
+        <div class="attach-name">현재 메인 랜딩페이지 URL</div>
+        <div class="attach-desc">기존 디자인 톤·CTA 구조 확인용</div>
+        <span class="attach-tag at-required">필수 참고</span>
+      </li>
+      <li class="attach-item">
+        <div class="attach-num">5</div>
+        <div class="attach-name">경쟁사·레퍼런스 자료</div>
+        <div class="attach-desc">법무법인 든든, 스타 법무법인, 대륜, 퍼블리, 고이장례연구소 — 구조 참고용</div>
+        <span class="attach-tag at-ref">참고 자료</span>
+      </li>
+      <li class="attach-item">
+        <div class="attach-num">6</div>
+        <div class="attach-name">현재 리얼로펌 홈페이지 주요 화면 캡처</div>
+        <div class="attach-desc">현재 성공사례·회생파산정보 페이지 현황 확인용</div>
+        <span class="attach-tag at-ref">참고 자료</span>
+      </li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-label">회신 요청 사항</div>
+      <div class="callout-body">
+        본 요청서 검토 후 아래 내용을 회신해 주시면 감사하겠습니다.<br><br>
+        ① <strong>작업 가능 일정</strong> — 착수일 및 주요 마일스톤<br>
+        ② <strong>작업 범위별 견적</strong> — 필수 항목 기준, 선택 항목 별도 명기<br>
+        ③ <strong>추가 확인 사항</strong> — 작업 진행 전 리얼로펌에 확인이 필요한 내용
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="df-l">법무법인 리얼로펌 · 이앤미디어 작업 요청서 v1.0 · 2026. 04. 25</div>
+  <div class="df-r">본 문서의 내용은 리얼로펌의 사전 승인 없이 외부에 공유하지 않도록 요청드립니다.</div>
+</div>
+
+<script>
+const secs = document.querySelectorAll('.sec');
+const navs = document.querySelectorAll('.nav-item');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navs.forEach(n => n.classList.remove('active'));
+      const n = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+      if (n) n.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+secs.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
